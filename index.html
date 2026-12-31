@@ -672,16 +672,9 @@
   </section>
 
   <!-- Footer -->
-  <footer class="border-t border-zinc-200 bg-white py-10 text-center text-xs text-zinc-500">
+  <footer class="border-t border-zinc-200 bg-white py-8 text-center text-xs text-zinc-500">
     <div class="mx-auto max-w-6xl px-4">
       <p class="font-serif-jp text-sm font-bold text-zinc-800">Ghino個人的ラーメン大賞 2026</p>
-      <p class="mt-1.5">222 Main Bowls / 144 Unique Shops / 72 Aedama &amp; Kaedama / 367 Total Bowls in 2026</p>
-      <div class="mt-4">
-        <button id="openPhotoMgrBtn" type="button" class="inline-flex items-center gap-1 text-[11px] text-zinc-400 hover:text-zinc-700 underline decoration-zinc-300 underline-offset-2 transition-colors">
-          <span>写真の管理・店舗追加・HTML書き出し</span>
-          (<span id="photoCountBadge">0</span>)
-        </button>
-      </div>
     </div>
   </footer>
 
@@ -795,7 +788,7 @@
     </div>
     <div id="lbViewport" class="relative flex flex-1 items-center justify-center overflow-hidden p-4 touch-none cursor-zoom-in">
       <img id="lbImage" src="" alt="" draggable="false" class="max-h-[86vh] max-w-[94vw] rounded object-contain shadow-2xl transition-transform duration-150 ease-out" style="transform: translate(0px, 0px) scale(1);" />
-      <button id="lbChangePhotoBtn" type="button" title="写真を変更・追加" aria-label="写真を変更・追加" class="absolute bottom-4 right-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/35 text-sm font-medium text-white/40 hover:bg-black/70 hover:text-white/95 transition-colors">+</button>
+      <button id="lbChangePhotoBtn" type="button" class="hidden" aria-hidden="true"></button>
     </div>
   </div>
 
@@ -857,7 +850,7 @@
     function updatePhotoBadge() {
       const shopPhotoCount = Object.keys(savedPhotos).filter(k => k !== '__hero__').length;
       const heroCount = Array.isArray(savedPhotos.__hero__) ? savedPhotos.__hero__.length : 0;
-      document.getElementById('photoCountBadge').textContent = String(shopPhotoCount + heroCount);
+      const _pcb = document.getElementById('photoCountBadge'); if (_pcb) _pcb.textContent = String(shopPhotoCount + heroCount);
     }
 
     function showToast(msg) {
@@ -881,7 +874,7 @@
     let activePhotoLabel = '';
     const photoInput = document.getElementById('globalPhotoInput');
 
-    function triggerPhotoUpload(key, label) {
+    function triggerPhotoUpload(key, label) { return;
       activePhotoKey = key;
       activePhotoLabel = label;
       photoInput.value = '';
@@ -957,6 +950,11 @@
       const p = iso.split('-');
       if (p.length !== 3) return iso;
       return `${p[0]}/${parseInt(p[1], 10)}/${parseInt(p[2], 10)}`;
+    }
+    function pickMainMenu(menus) {
+      if (!Array.isArray(menus) || menus.length === 0) return '';
+      const main = menus.find(m => m && !m.includes('らーめんの前のらーめん') && !m.includes('前のらーめん') && !m.includes('食前'));
+      return main || menus[0] || '';
     }
     function escapeHtml(str) {
       return String(str || '')
@@ -1485,7 +1483,7 @@
               <p class="mt-2 line-clamp-2 text-xs leading-relaxed text-zinc-500">${escapeHtml(latestRev.body)}</p>
             </div>
             <div class="mt-3 flex items-center justify-between border-t border-zinc-100 pt-2 text-[11px] text-zinc-500">
-              <span class="truncate pr-2">${escapeHtml(latestRev.menus[0] || '')}</span>
+              <span class="truncate pr-2">${escapeHtml(pickMainMenu(latestRev.menus))}</span>
               <span class="shrink-0 text-emerald-700 font-medium">詳細 →</span>
             </div>
           </button>
@@ -1913,8 +1911,6 @@
         const pl = photoEl.dataset.photoLabel;
         if (savedPhotos[pk]) {
           openPhotoLightbox(pk, pl);
-        } else {
-          triggerPhotoUpload(pk, pl);
         }
         return;
       }
@@ -2095,7 +2091,7 @@
       if (e.target.id === 'shopModal') closeShopModal();
     });
 
-    document.getElementById('openPhotoMgrBtn').addEventListener('click', openPhotoMgrModal);
+    const _opm = document.getElementById('openPhotoMgrBtn'); if (_opm) _opm.addEventListener('click', openPhotoMgrModal);
     document.getElementById('closePhotoMgrModal').addEventListener('click', closePhotoMgrModal);
     document.getElementById('photoMgrModal').addEventListener('click', (e) => {
       if (e.target.id === 'photoMgrModal') closePhotoMgrModal();
@@ -2411,7 +2407,7 @@
       const subEl = document.getElementById('lastYearTodaySubLabel');
       if (exactMatches.length > 0) {
         const hit = exactMatches[0];
-        const menuText = (hit.rev.menus && hit.rev.menus[0]) ? hit.rev.menus[0] : '';
+        const menuText = pickMainMenu(hit.rev.menus);
         const extra = exactMatches.length > 1 ? ` ほか${exactMatches.length - 1}件` : '';
         const sc = hit.shop.score !== null ? `${hit.shop.score}点` : (hit.shop.scoreFull !== null ? `※${hit.shop.scoreFull}点` : '');
         bodyEl.innerHTML = `
@@ -2430,7 +2426,7 @@
           return Math.abs(da - target) - Math.abs(db - target);
         });
         const near = allTarget[0];
-        const nearMenu = (near.rev.menus && near.rev.menus[0]) ? near.rev.menus[0] : '';
+        const nearMenu = pickMainMenu(near.rev.menus);
         const sc = near.shop.score !== null ? `${near.shop.score}点` : (near.shop.scoreFull !== null ? `※${near.shop.scoreFull}点` : '');
         bodyEl.innerHTML = `
           <p class="font-serif-jp text-base font-bold text-zinc-800">この日は麺休み</p>
@@ -2539,7 +2535,7 @@
                 ${photoThumb ? `<img src="${photoThumb}" alt="${escapeHtml(picked.name)}" class="h-20 w-20 shrink-0 rounded-lg border border-emerald-200 object-cover shadow-sm" />` : ''}
                 <div class="min-w-0 flex-1">
                   <p class="truncate font-serif-jp text-base font-bold text-zinc-900 sm:text-lg">${escapeHtml(picked.name)}</p>
-                  ${latest.menus && latest.menus[0] ? `<p class="mt-0.5 truncate text-xs font-medium text-emerald-800">${escapeHtml(latest.menus[0])}</p>` : ''}
+                  ${pickMainMenu(latest.menus) ? `<p class="mt-0.5 truncate text-xs font-medium text-emerald-800">${escapeHtml(pickMainMenu(latest.menus))}</p>` : ''}
                   ${latest.body ? `<p class="mt-1 line-clamp-2 text-xs leading-snug text-zinc-600">${escapeHtml(latest.body)}</p>` : ''}
                 </div>
               </div>
