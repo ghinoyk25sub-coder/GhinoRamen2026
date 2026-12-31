@@ -203,9 +203,26 @@
     }
     html.dark ::-webkit-scrollbar-track { background: #18181b; }
     html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
-    /* Keep red header crisp in both light & dark */
+    /* Keep red header crisp in light, slightly darker crimson in dark */
     header.site-red-header {
       background-color: #bc1a1a !important;
+    }
+    html.dark header.site-red-header {
+      background-color: #8f1414 !important;
+      border-bottom-color: rgba(255, 255, 255, 0.08) !important;
+    }
+    html.dark #mobileNav {
+      background-color: #7a1111 !important;
+    }
+    /* Calm dark hero overlays & text shadow in dark mode */
+    html.dark .hero-overlay-v {
+      background: linear-gradient(to bottom, rgba(15, 15, 18, 0.56) 0%, rgba(15, 15, 18, 0.72) 60%, #0f0f12 100%) !important;
+    }
+    html.dark .hero-overlay-h {
+      background: linear-gradient(to right, rgba(15, 15, 18, 0.48) 0%, transparent 45%, rgba(15, 15, 18, 0.48) 100%) !important;
+    }
+    html.dark .hero-text-wrap {
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85) !important;
     }
   </style>
 </head>
@@ -254,11 +271,11 @@
   <section id="top" class="relative overflow-hidden border-b border-[#b8860b]/20 bg-white">
     <!-- Emotional Background Fade Photo Layer -->
     <div id="heroSlidesWrap" class="pointer-events-none absolute inset-0 z-0 overflow-hidden"></div>
-    <div class="pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-white/15 via-white/35 to-[#fafafa]"></div>
-    <div class="pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/25 via-transparent to-white/25"></div>
+    <div class="hero-overlay-v pointer-events-none absolute inset-0 z-0 bg-gradient-to-b from-white/15 via-white/35 to-[#fafafa]"></div>
+    <div class="hero-overlay-h pointer-events-none absolute inset-0 z-0 bg-gradient-to-r from-white/25 via-transparent to-white/25"></div>
     <input id="heroPhotoInput" type="file" accept="image/*" multiple class="hidden" />
 
-    <div class="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-22 [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
+    <div class="relative z-10 mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-22 hero-text-wrap [text-shadow:0_1px_10px_rgba(255,255,255,0.95)]">
       <div class="mx-auto max-w-xl text-center">
         <p class="text-[10px] font-semibold tracking-[0.22em] text-[#9a7008] uppercase">2026 Annual Ramen Archive</p>
         <h1 class="font-serif-jp mt-2.5 text-center text-zinc-900 leading-tight">
@@ -2691,6 +2708,8 @@
       const KEY = 'ramen26_dark';
       const apply = (isDark) => {
         document.documentElement.classList.toggle('dark', isDark);
+        const tc = document.querySelector('meta[name="theme-color"]');
+        if (tc) tc.setAttribute('content', isDark ? '#8f1414' : '#bc1a1a');
         const icon = document.getElementById('darkModeIcon');
         if (icon) {
           icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
