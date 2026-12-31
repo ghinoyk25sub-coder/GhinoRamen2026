@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="theme-color" content="#18181b" />
+  <meta name="theme-color" content="#bc1a1a" />
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <link rel="manifest" href="./manifest.json" />
@@ -96,42 +96,156 @@
       pointer-events: none;
       animation: confettiPop 0.85s ease-out forwards;
     }
+
+    /* Dark Mode Theme */
+    html.dark {
+      --bg-base: #0f0f12;
+      --bg-card: #18181b;
+      --border-subtle: #2e2e33;
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      color-scheme: dark;
+    }
+    html.dark body {
+      background-color: var(--bg-base);
+      color: var(--text-main);
+    }
+    html.dark .bg-white,
+    html.dark .bg-white\/95,
+    html.dark .bg-white\/90,
+    html.dark .bg-white\/80 {
+      background-color: #18181b !important;
+    }
+    html.dark .bg-\[\#fafafa\],
+    html.dark .bg-zinc-50,
+    html.dark .bg-zinc-50\/70 {
+      background-color: #121216 !important;
+    }
+    html.dark .bg-zinc-100 {
+      background-color: #27272a !important;
+    }
+    html.dark .bg-emerald-50,
+    html.dark .bg-emerald-50\/70,
+    html.dark .bg-emerald-50\/90 {
+      background-color: rgba(6, 78, 59, 0.28) !important;
+    }
+    html.dark .from-emerald-50\/90 {
+      --tw-gradient-from: rgba(6, 78, 59, 0.30) !important;
+    }
+    html.dark .via-white {
+      --tw-gradient-via: #18181b !important;
+    }
+    html.dark .to-emerald-50\/50 {
+      --tw-gradient-to: rgba(6, 78, 59, 0.16) !important;
+    }
+    html.dark .text-zinc-900,
+    html.dark .text-zinc-800 {
+      color: #f4f4f5 !important;
+    }
+    html.dark .text-zinc-700 {
+      color: #e4e4e7 !important;
+    }
+    html.dark .text-zinc-600 {
+      color: #d4d4d8 !important;
+    }
+    html.dark .text-zinc-500 {
+      color: #a1a1aa !important;
+    }
+    html.dark .text-zinc-400 {
+      color: #71717a !important;
+    }
+    html.dark .text-emerald-800,
+    html.dark .text-emerald-700 {
+      color: #34d399 !important;
+    }
+    html.dark .text-\[\#9a7008\] {
+      color: #eab308 !important;
+    }
+    html.dark .border-zinc-100,
+    html.dark .border-zinc-200,
+    html.dark .border-zinc-300 {
+      border-color: #2e2e33 !important;
+    }
+    html.dark .border-emerald-200,
+    html.dark .border-emerald-200\/90,
+    html.dark .border-emerald-200\/60 {
+      border-color: rgba(16, 185, 129, 0.3) !important;
+    }
+    html.dark .photo-slot {
+      background: #202026;
+      border-color: rgba(234, 179, 8, 0.35);
+    }
+    html.dark .photo-slot:hover {
+      background: #27272e;
+    }
+    html.dark input[type="text"],
+    html.dark input[type="search"],
+    html.dark input[type="number"],
+    html.dark input[type="date"],
+    html.dark select,
+    html.dark textarea {
+      background-color: #202026 !important;
+      color: #f4f4f5 !important;
+      border-color: #3f3f46 !important;
+    }
+    html.dark .bg-zinc-900.text-white {
+      background-color: #f4f4f5 !important;
+      color: #18181b !important;
+    }
+    html.dark .border-zinc-900.bg-zinc-900.text-white {
+      background-color: #f4f4f5 !important;
+      border-color: #f4f4f5 !important;
+      color: #18181b !important;
+    }
+    html.dark .award-card {
+      background: var(--bg-card);
+      border-color: var(--border-subtle);
+    }
+    html.dark ::-webkit-scrollbar-track { background: #18181b; }
+    html.dark ::-webkit-scrollbar-thumb { background: #3f3f46; }
+    /* Keep red header crisp in both light & dark */
+    header.site-red-header {
+      background-color: #bc1a1a !important;
+    }
   </style>
 </head>
 <body class="min-h-screen selection:bg-amber-100 selection:text-emerald-900">
 
   <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 border-b border-[#b8860b]/25 bg-white/95 backdrop-blur-md">
+  <header class="site-red-header sticky top-0 z-40 border-b border-black/15 bg-[#bc1a1a] text-white shadow-sm">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
-      <a href="#top" class="flex items-center gap-2 shrink-0 text-zinc-900 hover:text-emerald-700 transition-colors">
-        <span class="text-xs text-zinc-400">▲</span>
+      <a href="#top" class="flex items-center gap-2 shrink-0 text-white hover:opacity-85 transition-opacity">
+        <span class="text-xs text-white/75">▲</span>
         <span class="font-serif-jp text-sm font-bold tracking-tight sm:text-base">Ghino個人的ラーメン大賞 2026</span>
       </a>
-      <nav class="hidden items-center gap-6 text-xs font-medium text-zinc-500 md:flex">
-        <a href="#summary" class="hover:text-zinc-900 transition-colors">ラーメン記録</a>
-        <a href="#top20" class="hover:text-zinc-900 transition-colors">総合 TOP20</a>
-        <a href="#iekei" class="hover:text-zinc-900 transition-colors">家系 TOP10</a>
-        <a href="#special" class="hover:text-zinc-900 transition-colors">特別部門</a>
-        <a href="#award2025" class="hover:text-zinc-900 transition-colors">2025 大賞</a>
-        <a href="#contents" class="hover:text-zinc-900 transition-colors">コンテンツ</a>
-        <a href="#archive" class="hover:text-zinc-900 transition-colors">RAMEN LIST</a>
-      </nav>
-      <div class="flex items-center md:hidden">
-        <button id="mobileMenuBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-zinc-200 p-1.5 text-zinc-500 hover:text-zinc-900" aria-label="メニュー">
+      <div class="flex items-center gap-2">
+        <nav class="hidden items-center gap-5 text-xs font-medium text-white/85 md:flex">
+          <a href="#summary" class="hover:text-white transition-colors">ラーメン記録</a>
+          <a href="#top20" class="hover:text-white transition-colors">総合 TOP20</a>
+          <a href="#iekei" class="hover:text-white transition-colors">家系 TOP10</a>
+          <a href="#special" class="hover:text-white transition-colors">特別部門</a>
+          <a href="#award2025" class="hover:text-white transition-colors">2025 大賞</a>
+          <a href="#contents" class="hover:text-white transition-colors">コンテンツ</a>
+          <a href="#archive" class="hover:text-white transition-colors">RAMEN LIST</a>
+        </nav>
+        <button id="darkModeBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/10 p-1.5 text-white hover:bg-white/20 transition-colors" aria-label="ダークモード切替" title="ダークモード切替">
+          <i id="darkModeIcon" data-lucide="moon" class="h-4 w-4"></i>
+        </button>
+        <button id="mobileMenuBtn" type="button" class="inline-flex items-center justify-center rounded-lg border border-white/25 bg-white/10 p-1.5 text-white hover:bg-white/20 transition-colors md:hidden" aria-label="メニュー">
           <i data-lucide="menu" class="h-4 w-4"></i>
         </button>
       </div>
     </div>
     <!-- Mobile Nav Drawer -->
-    <div id="mobileNav" class="hidden border-t border-zinc-200 bg-white px-4 py-3 md:hidden">
-      <div class="flex flex-wrap gap-4 text-xs font-medium text-zinc-600">
-        <a href="#summary" class="mobile-nav-link hover:text-zinc-900">ラーメン記録</a>
-        <a href="#top20" class="mobile-nav-link hover:text-zinc-900">総合 TOP20</a>
-        <a href="#iekei" class="mobile-nav-link hover:text-zinc-900">家系 TOP10</a>
-        <a href="#special" class="mobile-nav-link hover:text-zinc-900">特別部門</a>
-        <a href="#award2025" class="mobile-nav-link hover:text-zinc-900">2025 大賞</a>
-        <a href="#contents" class="mobile-nav-link hover:text-zinc-900">コンテンツ</a>
-        <a href="#archive" class="mobile-nav-link hover:text-zinc-900">RAMEN LIST</a>
+    <div id="mobileNav" class="hidden border-t border-white/15 bg-[#a61616] px-4 py-3 md:hidden">
+      <div class="flex flex-wrap gap-4 text-xs font-medium text-white/90">
+        <a href="#summary" class="mobile-nav-link hover:text-white">ラーメン記録</a>
+        <a href="#top20" class="mobile-nav-link hover:text-white">総合 TOP20</a>
+        <a href="#iekei" class="mobile-nav-link hover:text-white">家系 TOP10</a>
+        <a href="#special" class="mobile-nav-link hover:text-white">特別部門</a>
+        <a href="#award2025" class="mobile-nav-link hover:text-white">2025 大賞</a>
+        <a href="#contents" class="mobile-nav-link hover:text-white">コンテンツ</a>
+        <a href="#archive" class="mobile-nav-link hover:text-white">RAMEN LIST</a>
       </div>
     </div>
   </header>
@@ -931,23 +1045,23 @@
         `;
       } else if (activeSpecialTab === 'fes') {
         container.innerHTML = `
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             ${APP_DATA.fes5.map(item => {
               const pKey = 'fes_' + String(item.rank).padStart(2, '0');
               return `
-              <div class="award-card rounded-xl p-5 flex flex-col justify-between">
+              <div class="award-card rounded-xl p-4 flex flex-col justify-between">
                 <div>
-                  <div class="mb-3 flex items-baseline justify-between border-b border-[#b8860b]/15 pb-2">
-                    <div class="flex items-baseline gap-2">
+                  <div class="mb-2.5 flex items-baseline justify-between border-b border-[#b8860b]/15 pb-2">
+                    <div class="flex items-baseline gap-1.5">
                       <span class="font-serif-jp text-2xl font-bold leading-none text-[#9a7008]">${item.rank}<span class="ml-0.5 text-xs">位</span></span>
-                      <span class="rounded border border-[#b8860b]/30 bg-emerald-50/70 px-2 py-0.5 text-[10px] font-bold text-[#9a7008]">フェス</span>
+                      <span class="text-[10px] font-semibold text-zinc-400">フェス</span>
                     </div>
                     <span class="text-[11px] text-zinc-500">${escapeHtml(item.event)}</span>
                   </div>
-                  ${renderPhotoSlotHTML(pKey, item.name + ' / ' + item.menu, pKey + '.jpg', 'h-40 mb-3')}
-                  <div class="flex flex-wrap items-center gap-1.5"><h3 class="font-serif-jp text-lg font-bold text-zinc-900">${escapeHtml(item.name)}</h3>${closedBadge(item.closedStatus)}</div>
+                  ${renderPhotoSlotHTML(pKey, item.name + ' / ' + item.menu, pKey + '.jpg', 'h-36 mb-3')}
+                  <div class="flex flex-wrap items-center gap-1.5"><h3 class="text-base font-bold text-zinc-900">${escapeHtml(item.name)}</h3>${closedBadge(item.closedStatus)}</div>
                   <p class="mt-1 text-xs font-medium text-emerald-700">${escapeHtml(item.menu)}</p>
-                  <p class="mt-2.5 text-xs leading-relaxed text-zinc-600">${escapeHtml(item.summary)}</p>
+                  <p class="mt-2 text-xs leading-relaxed text-zinc-600">${escapeHtml(item.summary)}</p>
                 </div>
               </div>
             `;
@@ -2184,17 +2298,21 @@
       if (!dateEl || !bodyEl || !btnEl) return;
 
       const now = new Date();
+      const targetYear = now.getFullYear() - 1;
       const m = String(now.getMonth() + 1).padStart(2, '0');
       const d = String(now.getDate()).padStart(2, '0');
       const mmdd = `${m}-${d}`;
-      dateEl.textContent = `2025/${parseInt(m, 10)}/${parseInt(d, 10)}`;
+      const displayYear = (targetYear === 2025 || targetYear === 2026) ? targetYear : 2026;
+      dateEl.textContent = `${displayYear}/${parseInt(m, 10)}/${parseInt(d, 10)}`;
 
       const exactMatches = [];
-      const all25 = [];
+      const allTarget = [];
       APP_DATA.shops.forEach(s => {
-        (s.reviews2025 || []).forEach(r => {
+        const revs = displayYear === 2026 ? (s.reviews || []) : (s.reviews2025 || []);
+        revs.forEach(r => {
           if (!r.date) return;
-          all25.push({ shop: s, rev: r });
+          if (!r.date.startsWith(displayYear + '-')) return;
+          allTarget.push({ shop: s, rev: r });
           if (r.date.endsWith('-' + mmdd)) {
             exactMatches.push({ shop: s, rev: r });
           }
@@ -2215,14 +2333,14 @@
         if (subEl) subEl.textContent = `${hit.shop.area} / ${hit.shop.genre || ''} ${sc}`.trim();
         btnEl.classList.remove('hidden');
         btnEl.onclick = () => openShopModal(hit.shop.id);
-      } else if (all25.length > 0) {
-        const target = new Date(2025, now.getMonth(), now.getDate()).getTime();
-        all25.sort((a, b) => {
+      } else if (allTarget.length > 0) {
+        const target = new Date(displayYear, now.getMonth(), now.getDate()).getTime();
+        allTarget.sort((a, b) => {
           const da = new Date(a.rev.date).getTime();
           const db = new Date(b.rev.date).getTime();
           return Math.abs(da - target) - Math.abs(db - target);
         });
-        const near = all25[0];
+        const near = allTarget[0];
         const nearMenu = (near.rev.menus && near.rev.menus[0]) ? near.rev.menus[0] : '';
         const sc = near.shop.score !== null ? `${near.shop.score}点` : (near.shop.scoreFull !== null ? `※${near.shop.scoreFull}点` : '');
         bodyEl.innerHTML = `
@@ -2566,6 +2684,36 @@
       initCharts();
       loadExternalPhotos();
     });
+  </script>
+
+  <script>
+    (function() {
+      const KEY = 'ramen26_dark';
+      const apply = (isDark) => {
+        document.documentElement.classList.toggle('dark', isDark);
+        const icon = document.getElementById('darkModeIcon');
+        if (icon) {
+          icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+          if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+        }
+      };
+      try {
+        if (localStorage.getItem(KEY) === '1') apply(true);
+      } catch (e) {}
+      document.addEventListener('DOMContentLoaded', () => {
+        try {
+          apply(localStorage.getItem(KEY) === '1');
+        } catch (e) {}
+        const btn = document.getElementById('darkModeBtn');
+        if (btn) {
+          btn.addEventListener('click', () => {
+            const next = !document.documentElement.classList.contains('dark');
+            apply(next);
+            try { localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
